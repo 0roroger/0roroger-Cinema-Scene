@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>0roroger | Cinema Scene</title>
+<!-- OBS Browser Source 1920 x 1080 · ไฟล์นี้สร้างจาก tools/build.py (แก้โปสเตอร์ที่ config.js) -->
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.back{position:absolute;inset:0;display:block}
+/* โปสเตอร์ */
+.poster{position:absolute;left:1042px;top:302px;width:290px;height:432px;border-radius:5px;overflow:hidden;background:#000}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.poster img.on{opacity:1}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%)}
+/* หลอดไฟวิ่ง */
+.bulbs i,.leds i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#5A4416;border:2px solid #0A0A0A;animation:chase 1.2s infinite steps(1)}
+.leds i{width:9px;height:9px;margin:-4px 0 0 -4px;border-width:2px;animation-duration:1.2s}
+@keyframes chase{0%{background:#FFD34D;box-shadow:0 0 10px 3px rgba(255,183,0,.65)}50%{background:#5A4416;box-shadow:none}}
+/* ไฟส่อง */
+.beam{position:absolute;top:-20px;transform-origin:50% 0;background:linear-gradient(rgba(255,233,176,.20),rgba(255,233,176,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:sway 9s ease-in-out infinite alternate}
+.beam.a{left:1405.0px;width:460px;height:840px}
+.beam.p{left:1037.0px;width:300px;height:820px;opacity:.55;animation-duration:11s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+/* ฝุ่นในลำแสง */
+.motes b{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE9B0;opacity:0;animation:float linear infinite}
+@keyframes float{0%{opacity:0;transform:translate(0,0)}15%{opacity:.55}85%{opacity:.4}100%{opacity:0;transform:translate(30px,-120px)}}
+/* ช่องจอ: โปร่งใส (ค่าเริ่มต้น) หรือเขียว (screen: "green" ใน config.js) */
+.screen{position:absolute;left:70px;top:196px;width:900px;height:560px;background:transparent}
+.screen.green{background:#00FF00}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="screen" id="screen"></div>
+  <img class="back" src="back.png" alt="">
+  <div class="poster" id="poster"></div>
+  <div class="bulbs"><i style="left:1044px;top:206px;animation-delay:0.00s"></i><i style="left:1073px;top:206px;animation-delay:0.12s"></i><i style="left:1101px;top:206px;animation-delay:0.24s"></i><i style="left:1130px;top:206px;animation-delay:0.36s"></i><i style="left:1158px;top:206px;animation-delay:0.48s"></i><i style="left:1187px;top:206px;animation-delay:0.60s"></i><i style="left:1216px;top:206px;animation-delay:0.72s"></i><i style="left:1244px;top:206px;animation-delay:0.84s"></i><i style="left:1273px;top:206px;animation-delay:0.96s"></i><i style="left:1301px;top:206px;animation-delay:1.08s"></i><i style="left:1330px;top:206px;animation-delay:1.20s"></i></div>
+  <div class="beam p"></div><div class="beam a"></div>
+  <div class="motes"><b style="left:1805px;top:162px;animation-delay:-8.3s;animation-duration:13.2s"></b><b style="left:1681px;top:750px;animation-delay:-9.1s;animation-duration:15.0s"></b><b style="left:1720px;top:184px;animation-delay:-0.8s;animation-duration:11.5s"></b><b style="left:1573px;top:734px;animation-delay:-0.4s;animation-duration:13.7s"></b><b style="left:1675px;top:725px;animation-delay:-11.8s;animation-duration:14.2s"></b><b style="left:1777px;top:421px;animation-delay:-7.0s;animation-duration:15.3s"></b><b style="left:1684px;top:404px;animation-delay:-5.7s;animation-duration:14.4s"></b><b style="left:1492px;top:380px;animation-delay:-4.4s;animation-duration:11.8s"></b><b style="left:1597px;top:150px;animation-delay:-1.0s;animation-duration:16.1s"></b><b style="left:1655px;top:230px;animation-delay:-11.9s;animation-duration:13.1s"></b><b style="left:1458px;top:120px;animation-delay:-3.0s;animation-duration:17.4s"></b><b style="left:1476px;top:601px;animation-delay:-5.3s;animation-duration:15.7s"></b><b style="left:1664px;top:194px;animation-delay:-7.9s;animation-duration:11.6s"></b><b style="left:1795px;top:396px;animation-delay:-4.7s;animation-duration:12.5s"></b><b style="left:1457px;top:539px;animation-delay:-10.6s;animation-duration:10.9s"></b><b style="left:1576px;top:223px;animation-delay:-0.2s;animation-duration:13.7s"></b><b style="left:1291px;top:301px;animation-delay:-9.5s;animation-duration:11.5s"></b><b style="left:1302px;top:315px;animation-delay:-13.8s;animation-duration:16.2s"></b><b style="left:1256px;top:512px;animation-delay:-1.6s;animation-duration:13.4s"></b><b style="left:1150px;top:120px;animation-delay:-3.8s;animation-duration:17.8s"></b><b style="left:1197px;top:140px;animation-delay:-2.9s;animation-duration:13.2s"></b><b style="left:1093px;top:163px;animation-delay:-13.9s;animation-duration:11.7s"></b><b style="left:1174px;top:129px;animation-delay:-10.8s;animation-duration:12.6s"></b><b style="left:1193px;top:515px;animation-delay:-1.0s;animation-duration:10.7s"></b></div>
+  <div class="leds"><i style="left:14px;top:892px;animation-delay:0.00s"></i><i style="left:54px;top:892px;animation-delay:0.15s"></i><i style="left:94px;top:892px;animation-delay:0.30s"></i><i style="left:134px;top:892px;animation-delay:0.45s"></i><i style="left:174px;top:892px;animation-delay:0.60s"></i><i style="left:214px;top:892px;animation-delay:0.75s"></i><i style="left:254px;top:892px;animation-delay:0.90s"></i><i style="left:294px;top:892px;animation-delay:1.05s"></i><i style="left:334px;top:892px;animation-delay:0.00s"></i><i style="left:374px;top:892px;animation-delay:0.15s"></i><i style="left:414px;top:892px;animation-delay:0.30s"></i><i style="left:454px;top:892px;animation-delay:0.45s"></i><i style="left:494px;top:892px;animation-delay:0.60s"></i><i style="left:534px;top:892px;animation-delay:0.75s"></i><i style="left:574px;top:892px;animation-delay:0.90s"></i><i style="left:614px;top:892px;animation-delay:1.05s"></i><i style="left:654px;top:892px;animation-delay:0.00s"></i><i style="left:694px;top:892px;animation-delay:0.15s"></i><i style="left:734px;top:892px;animation-delay:0.30s"></i><i style="left:774px;top:892px;animation-delay:0.45s"></i><i style="left:814px;top:892px;animation-delay:0.60s"></i><i style="left:854px;top:892px;animation-delay:0.75s"></i><i style="left:894px;top:892px;animation-delay:0.90s"></i><i style="left:934px;top:892px;animation-delay:1.05s"></i><i style="left:974px;top:892px;animation-delay:0.00s"></i><i style="left:1014px;top:892px;animation-delay:0.15s"></i><i style="left:1054px;top:892px;animation-delay:0.30s"></i><i style="left:1094px;top:892px;animation-delay:0.45s"></i><i style="left:1134px;top:892px;animation-delay:0.60s"></i><i style="left:1174px;top:892px;animation-delay:0.75s"></i><i style="left:1214px;top:892px;animation-delay:0.90s"></i><i style="left:1254px;top:892px;animation-delay:1.05s"></i><i style="left:1294px;top:892px;animation-delay:0.00s"></i><i style="left:1334px;top:892px;animation-delay:0.15s"></i><i style="left:1374px;top:892px;animation-delay:0.30s"></i><i style="left:1414px;top:892px;animation-delay:0.45s"></i><i style="left:1454px;top:892px;animation-delay:0.60s"></i><i style="left:1494px;top:892px;animation-delay:0.75s"></i><i style="left:1534px;top:892px;animation-delay:0.90s"></i><i style="left:1574px;top:892px;animation-delay:1.05s"></i><i style="left:1614px;top:892px;animation-delay:0.00s"></i><i style="left:1654px;top:892px;animation-delay:0.15s"></i><i style="left:1694px;top:892px;animation-delay:0.30s"></i><i style="left:1734px;top:892px;animation-delay:0.45s"></i><i style="left:1774px;top:892px;animation-delay:0.60s"></i><i style="left:1814px;top:892px;animation-delay:0.75s"></i><i style="left:1854px;top:892px;animation-delay:0.90s"></i><i style="left:1894px;top:892px;animation-delay:1.05s"></i></div>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('poster'), cur=null, i=-1, cfg=null;
+  function norm(c){c=c||{};return{seconds:+c.posterSeconds>0?+c.posterSeconds:60,list:(c.posters||[]).filter(function(p){return p&&p.image&&p.enabled!==false;})};}
+  function show(){
+    if(!cfg.list.length) return setTimeout(tick,15000);
+    i=(i+1)%cfg.list.length; var p=cfg.list[i];
+    if(cur&&cfg.list.length===1&&cur.getAttribute('src')===p.image) return setTimeout(tick,(+p.seconds||cfg.seconds)*1000);
+    var im=new Image(); im.alt='';
+    im.onload=function(){ if(p.focus) im.style.objectPosition=p.focus; box.appendChild(im); void im.offsetWidth; im.className='on';
+      var old=cur; cur=im; if(old){old.className='';setTimeout(function(){old.remove();},1300);}
+      setTimeout(tick,(+p.seconds||cfg.seconds)*1000); };
+    im.onerror=function(){console.warn('[cinema] โหลดโปสเตอร์ไม่ได้:',p.image); setTimeout(tick,3000);};
+    im.src=p.image;
+  }
+  function tick(){
+    if(i===cfg.list.length-1||!cfg.list.length){
+      fetch('config.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(t){
+        if(t){var w={};try{new Function('window',t)(w);if(w.CINEMA_CONFIG){screenMode(w.CINEMA_CONFIG);var n=norm(w.CINEMA_CONFIG);if(JSON.stringify(n)!==JSON.stringify(cfg)){cfg=n;i=-1;}}}catch(e){console.warn('[cinema] config.js ผิด ใช้ค่าเดิม',e.message);}}
+      }).catch(function(){}).then(show);
+    } else show();
+  }
+  function screenMode(c){document.getElementById('screen').classList.toggle('green',String((c||{}).screen).toLowerCase()==='green');}
+  screenMode(window.CINEMA_CONFIG);
+  cfg=norm(window.CINEMA_CONFIG); show();
+})();
+</script>
+</body>
+</html>
