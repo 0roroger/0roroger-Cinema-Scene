@@ -21,6 +21,6 @@ window.CINEMA_CONFIG = {
   //   seconds : ค้างโปสเตอร์นี้กี่วินาที (ไม่ใส่ = ใช้ posterSeconds)
   //   enabled : false = ซ่อนไว้ก่อน
   posters: [
-    { image: "posters/example-poster.jpg" },
+    { image: "posters/avengers-doomsday.jpg" },
   ]
 };
